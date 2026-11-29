@@ -233,6 +233,8 @@ EXTRA_CSS = """
 .pay-note div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;font-family:var(--font-display);color:#fff;font-size:14px;}
 .pay-note div+div{border-top:1px solid rgba(255,255,255,.14);}
 .pay-note b{white-space:nowrap;color:var(--cyan);}
+.pay-opt{margin:30px 0 6px;color:#fff;font-size:19px;line-height:1.3;border-left:3px solid var(--cyan);padding-left:12px;}
+.pay-opt:first-of-type{margin-top:18px;}
 .dtw{background:#fff;border-radius:14px;padding:16px 14px;margin:6px 0 26px;}.dtw .dt-h{margin-top:0;}
 .dt .dt-v td{background:#E9FBFA;font-weight:700;color:var(--navy);text-align:left !important;}.dt .dt-all td{font-size:16px;border-top:2px solid var(--cyan);}
 .opt-h{font-family:var(--font-display);font-size:21px;color:#0B1220;background:#E9FBFA;border-left:4px solid var(--cyan);padding:12px 16px;margin:28px 0 18px;}
@@ -320,15 +322,7 @@ def build(lang, imgs):
         SUMNOTE = (f'<div class="pay-note"><div><span>Zaliczki łącznie</span><b>{_fmt(_z)}</b></div>'
                    f'<div><span>Na miejscu łącznie — cena leczenia po zniżce</span><b>{_fmt(_m)}</b></div></div>')
     else:
-        # options: per-option totals (rows labelled "Opcja N — wizyta ...")
-        groups = {}
-        for r in t['rows']:
-            g = r[0].split(' — ')[0].strip()
-            groups.setdefault(g, []).append(r)
-        SUMNOTE = '<div class="pay-note">' + ''.join(
-            f'<div><span>{g}: zaliczki łącznie</span><b>{_fmt(sum(_num(r[2]) for r in rs))}</b></div>'
-            f'<div><span>{g}: na miejscu łącznie — cena leczenia po zniżce</span><b>{_fmt(sum(_num(r[3]) for r in rs))}</b></div>'
-            for g, rs in groups.items()) + '</div>'
+        SUMNOTE = None  # options: payment block built per option below
     info = ''.join(f'<li>{x}</li>' for x in t['info'])
     steps = ''.join(f'<div class="step"><i>{n}</i><b>{h}</b><span>{p}</span></div>' for n, (h, p) in enumerate(t['steps'], 1))
     pkg = ''.join(f'<div class="row">{x}</div>' for x in t['pkg'])
@@ -384,6 +378,25 @@ def build(lang, imgs):
             _r += f'<tr class="dt-sum dt-all"><td colspan="3">Całkowity koszt leczenia i pobytu</td><td>{t["total"]}</td></tr>'
         FULL = ('<div class="dtw"><h4 class="dt-h">Szczegółowa wycena — wszystkie pozycje</h4><table class="dt"><tr><th>Pozycja</th><th>Ilość</th><th>Cena jedn.</th><th>Łącznie</th></tr>' + _r + '</table></div>')
     TOTALS = ''.join('<div class="total"' + (_st if k else '') + f'><span>{a}</span><b>{b}</b></div>' for k, (a, b) in enumerate(_tot))
+    if SUMNOTE is None:
+        # options: whole option 1 (visits, sum, total, deposits/on-site), then whole option 2
+        groups = {}
+        for r in t['rows']:
+            g = r[0].split(' — ')[0].strip()
+            groups.setdefault(g, []).append(r)
+        _th = ''.join(f'<th>{h}</th>' for h in ['Wizyta'] + list(t['th'][1:]))
+        PAYBLOCK = ''
+        for gi, (g, rs) in enumerate(groups.items()):
+            _k = sum(_num(r[1]) for r in rs); _z = sum(_num(r[2]) for r in rs); _m = sum(_num(r[3]) for r in rs)
+            body_rows = ''.join('<tr><td>' + (lambda x: x[:1].upper() + x[1:])(r[0].split(' — ', 1)[1] if ' — ' in r[0] else r[0]) + '</td>' + ''.join(f'<td>{c}</td>' for c in r[1:]) + '</tr>' for r in rs)
+            body_rows += f'<tr class="pay-sum"><td>Razem</td><td>{_fmt(_k)}</td><td>{_fmt(_z)}</td><td>{_fmt(_m)}</td></tr>'
+            _lbl = (P.get('opcje')[gi].get('nazwa') if gi < len(P.get('opcje')) else g)
+            PAYBLOCK += (f'<h3 class="pay-opt">{_lbl}</h3><table class="pay"><tr>{_th}</tr>{body_rows}</table>'
+                         f'<div class="total"><span>Całkowity koszt leczenia i pobytu — {g.lower()}</span><b>{_fmt(_k)}</b></div>'
+                         f'<div class="pay-note"><div><span>Zaliczki łącznie — {g.lower()}</span><b>{_fmt(_z)}</b></div>'
+                         f'<div><span>Na miejscu łącznie — cena leczenia po zniżce</span><b>{_fmt(_m)}</b></div></div>')
+    else:
+        PAYBLOCK = (f'<table class="pay"><tr>' + ''.join(f'<th>{h}</th>' for h in t['th']) + f'</tr>{rows}</table>' + TOTALS + SUMNOTE)
     PLAN += '<div class="timeline">' + ''.join(f'<div class="tl"><i></i><b>{a}</b><span>{b}</span></div>' for a, b in P['os_czasu']) + '</div>'
     if P.get('rabat_html'):
         PLAN += f'<div class="disc">{P["rabat_html"]}</div>'
@@ -412,9 +425,7 @@ def build(lang, imgs):
   <span class="tag">{t['price_tag']}</span>
   <h2>{t['price_h2']}</h2>
   {FULL}
-  <table class="pay"><tr>{''.join(f'<th>{h}</th>' for h in t['th'])}</tr>{rows}</table>
-  {TOTALS}
-  {SUMNOTE}
+{PAYBLOCK}
   <p class="note">{t['dep_note']}</p>
   <div class="info-box"><h3>{t['info_h']}</h3><ul>{info}</ul></div>
   <h3 class="next-h">{t['next_h']}</h3>
