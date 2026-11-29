@@ -319,6 +319,16 @@ def build(lang, imgs):
         _z = sum(_num(r[2]) for r in t['rows']); _m = sum(_num(r[3]) for r in t['rows'])
         SUMNOTE = (f'<div class="pay-note"><div><span>Zaliczki łącznie</span><b>{_fmt(_z)}</b></div>'
                    f'<div><span>Na miejscu łącznie — cena leczenia po zniżce</span><b>{_fmt(_m)}</b></div></div>')
+    else:
+        # options: per-option totals (rows labelled "Opcja N — wizyta ...")
+        groups = {}
+        for r in t['rows']:
+            g = r[0].split(' — ')[0].strip()
+            groups.setdefault(g, []).append(r)
+        SUMNOTE = '<div class="pay-note">' + ''.join(
+            f'<div><span>{g}: zaliczki łącznie</span><b>{_fmt(sum(_num(r[2]) for r in rs))}</b></div>'
+            f'<div><span>{g}: na miejscu łącznie — cena leczenia po zniżce</span><b>{_fmt(sum(_num(r[3]) for r in rs))}</b></div>'
+            for g, rs in groups.items()) + '</div>'
     info = ''.join(f'<li>{x}</li>' for x in t['info'])
     steps = ''.join(f'<div class="step"><i>{n}</i><b>{h}</b><span>{p}</span></div>' for n, (h, p) in enumerate(t['steps'], 1))
     pkg = ''.join(f'<div class="row">{x}</div>' for x in t['pkg'])
