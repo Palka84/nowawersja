@@ -18,9 +18,9 @@ body{font-family:'Karla',sans-serif;color:var(--ink);font-size:12.5px;line-heigh
 .hd2{background:var(--navy);color:#fff;height:98px;display:flex;align-items:center;gap:22px;padding:0 45px}
 .hd2 img{width:118px;margin-left:-6px}
 .hd2 b{display:block;font-family:'Manrope';font-weight:800;font-size:17px;margin-top:2px}
-.body{padding:26px 45px 0}
+.body{padding:20px 45px 0}
 p.lead{font-size:12.5px;margin-bottom:14px}
-h2{font-family:'Manrope';font-weight:800;font-size:17.5px;margin:20px 0 10px}
+h2{font-family:'Manrope';font-weight:800;font-size:17.5px;margin:16px 0 9px}
 .ok{display:flex;gap:16px;align-items:center;background:var(--card);border-radius:10px;padding:14px 18px}
 .ok i{flex:0 0 35px;height:35px;border-radius:50%;background:var(--cyan);display:flex;align-items:center;justify-content:center}
 .ok b{font-family:'Manrope';font-weight:700;font-size:13px;display:block}
@@ -36,6 +36,10 @@ h2{font-family:'Manrope';font-weight:800;font-size:17.5px;margin:20px 0 10px}
 .opt ul{padding-left:18px}
 .opt li{margin:3px 0;font-size:12.5px}
 .opt .of{background:var(--card);padding:12px 17px;font-family:'Manrope';font-weight:700;font-size:12.5px}
+.alert{display:flex;gap:16px;align-items:center;background:var(--navy);color:#fff;border-radius:11px;padding:16px 20px;margin-bottom:12px;border-left:6px solid var(--cyan)}
+.alert .ic{flex:0 0 36px;height:36px;border-radius:50%;background:var(--cyan);color:var(--navy);font-family:'Manrope';font-weight:800;font-size:21px;display:flex;align-items:center;justify-content:center}
+.alert b{display:block;font-family:'Manrope';font-weight:800;font-size:14.5px;color:var(--cyan);margin-bottom:3px}
+.alert span{font-size:12.3px;color:#E4E9F7}
 .note{font-size:10.5px;color:var(--muted);margin-top:7px}
 .info{background:var(--card);border-left:5px solid var(--cyan);border-radius:0 9px 9px 0;padding:11px 15px}
 .info b{display:block;font-family:'Manrope';font-weight:700;font-size:13px;margin-bottom:2px}
@@ -81,17 +85,16 @@ tr:last-child td:first-child{border-radius:0 0 0 9px} tr:last-child td:last-chil
   <div class="g2">
    <div class="fld"><small>Pacjent</small><div class="w"></div></div>
    <div class="fld"><small>Data urodzenia</small><div class="w"></div></div>
-   <div class="fld"><small>Zęby objęte leczeniem</small><div class="w"></div></div>
-   <div class="fld"><small>Rodzaj koron</small><div class="w"></div></div>
   </div>
 
   <h2>Czego nie da się odtworzyć 1:1</h2>
+  <div class="alert"><div class="ic">!</div><div><b>Odtworzenie poprzedniego stanu 1:1 często nie jest możliwe</b><span>Szczególnie przy korekcie zgryzu oraz przy ograniczeniach anatomicznych (stan kości, dziąseł, ilość tkanki zęba, miejsce w łuku) nowe zęby mogą wyglądać inaczej niż Twoje oryginalne. Celem leczenia jest estetyczny i funkcjonalny uśmiech, a nie kopia dawnych zębów.</span></div></div>
   <div class="g2">
    <div class="opt"><div class="oh"><span class="eyebrow">Wygląd</span><b>Kształt i kolor</b></div>
     <div class="ob"><h4>Nowe korony mogą wyglądać inaczej</h4><ul>
      <li>kształt i długość dobiera się tak, by uśmiech był estetyczny i harmonijny,</li>
-     <li>kolor ustalany wspólnie z pacjentem, może być jaśniejszy niż dawny,</li>
-     <li>naturalne zęby z czasem ciemnieją, korony zachowują kolor.</li></ul></div>
+     <li>kolor ustalany wspólnie z pacjentem może być jaśniejszy niż dawny,</li>
+     <li><b>naturalne zęby z czasem ciemnieją, a korony zachowują kolor</b>, więc różnica może się z latami pogłębić.</li></ul></div>
     <div class="of">Kolor jest ostateczny po zacementowaniu</div></div>
    <div class="opt"><div class="oh"><span class="eyebrow">Zgryz</span><b>Ustawienie zębów</b></div>
     <div class="ob"><h4>Dawny układ zębów nie wróci</h4><ul>

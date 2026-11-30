@@ -18,9 +18,9 @@ body{font-family:'Karla',sans-serif;color:var(--ink);font-size:12.5px;line-heigh
 .hd2{background:var(--navy);color:#fff;height:98px;display:flex;align-items:center;gap:22px;padding:0 45px}
 .hd2 img{width:118px;margin-left:-6px}
 .hd2 b{display:block;font-family:'Manrope';font-weight:800;font-size:17px;margin-top:2px}
-.body{padding:26px 45px 0}
+.body{padding:20px 45px 0}
 p.lead{font-size:12.5px;margin-bottom:14px}
-h2{font-family:'Manrope';font-weight:800;font-size:17.5px;margin:20px 0 10px}
+h2{font-family:'Manrope';font-weight:800;font-size:17.5px;margin:16px 0 9px}
 .ok{display:flex;gap:16px;align-items:center;background:var(--card);border-radius:10px;padding:14px 18px}
 .ok i{flex:0 0 35px;height:35px;border-radius:50%;background:var(--cyan);display:flex;align-items:center;justify-content:center}
 .ok b{font-family:'Manrope';font-weight:700;font-size:13px;display:block}
@@ -36,6 +36,10 @@ h2{font-family:'Manrope';font-weight:800;font-size:17.5px;margin:20px 0 10px}
 .opt ul{padding-left:18px}
 .opt li{margin:3px 0;font-size:12.5px}
 .opt .of{background:var(--card);padding:12px 17px;font-family:'Manrope';font-weight:700;font-size:12.5px}
+.alert{display:flex;gap:16px;align-items:center;background:var(--navy);color:#fff;border-radius:11px;padding:16px 20px;margin-bottom:12px;border-left:6px solid var(--cyan)}
+.alert .ic{flex:0 0 36px;height:36px;border-radius:50%;background:var(--cyan);color:var(--navy);font-family:'Manrope';font-weight:800;font-size:21px;display:flex;align-items:center;justify-content:center}
+.alert b{display:block;font-family:'Manrope';font-weight:800;font-size:14.5px;color:var(--cyan);margin-bottom:3px}
+.alert span{font-size:12.3px;color:#E4E9F7}
 .note{font-size:10.5px;color:var(--muted);margin-top:7px}
 .info{background:var(--card);border-left:5px solid var(--cyan);border-radius:0 9px 9px 0;padding:11px 15px}
 .info b{display:block;font-family:'Manrope';font-weight:700;font-size:13px;margin-bottom:2px}
@@ -81,17 +85,16 @@ tr:last-child td:first-child{border-radius:0 0 0 9px} tr:last-child td:last-chil
   <div class="g2">
    <div class="fld"><small>Patient</small><div class="w"></div></div>
    <div class="fld"><small>Date of birth</small><div class="w"></div></div>
-   <div class="fld"><small>Teeth treated</small><div class="w"></div></div>
-   <div class="fld"><small>Crown type</small><div class="w"></div></div>
   </div>
 
   <h2>What cannot be recreated 1:1</h2>
+  <div class="alert"><div class="ic">!</div><div><b>Recreating your previous situation 1:1 is often not possible</b><span>Especially when the bite is being corrected or there are anatomical limitations (bone, gums, remaining tooth structure, space in the arch), your new teeth may look different from your original ones. The aim of treatment is an attractive, functional smile, not a copy of your old teeth.</span></div></div>
   <div class="g2">
    <div class="opt"><div class="oh"><span class="eyebrow">Appearance</span><b>Shape and colour</b></div>
     <div class="ob"><h4>New crowns may look different</h4><ul>
      <li>shape and length are chosen for an attractive, balanced smile,</li>
      <li>the shade is chosen with you and may be lighter than before,</li>
-     <li>natural teeth darken over time; crowns keep their colour.</li></ul></div>
+     <li><b>natural teeth darken over time, while crowns keep their colour</b>, so the difference may grow over the years.</li></ul></div>
     <div class="of">The shade is final once the crown is cemented</div></div>
    <div class="opt"><div class="oh"><span class="eyebrow">Bite</span><b>Tooth alignment</b></div>
     <div class="ob"><h4>Your previous tooth alignment will not return</h4><ul>
