@@ -35,6 +35,9 @@ Zawsze pisz „korony cyrkonowe Amann Girrbach lub Ivoclar”, także w podsumow
 ## Numery zębów
 W ofercie zawsze wypisuj numery zębów (FDI): w opisie planu (wstęp) i przy każdej pozycji zakresu leczenia (implanty, korony, mosty, prace tymczasowe). Numery ustalaj ze schematu i RTG kliniki.
 
+## Oznaczenia kliniki na schemacie
+- Znak „?” na schemacie/RTG kliniki oznacza ewentualny bone graft (możliwą rekonstrukcję kości) w danym łuku. Zawsze zapytaj Paulinę, czy dopisać notę. Jeśli tak: w „Ważnych informacjach” napisz, że możliwa jest konieczność rekonstrukcji kości w danej szczęce, z kosztem dodatkowym wg cennika (Augmentation (Bone Grafting) 846 EUR za obszar), doliczanym tylko po potwierdzeniu przez lekarza. Nie wliczaj go do kwot.
+
 ## Starsze plany
 Nie wracaj do wcześniej przygotowanych planów i nie zmieniaj ich bez wyraźnej prośby Pauliny, nawet przy zmianie zasad.
 
