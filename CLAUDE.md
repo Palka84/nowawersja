@@ -32,6 +32,8 @@ Terminologia kliniki (wg Pauliny): Empress Veneer = pełna korona porcelanowa (E
 ## Nazewnictwo
 Zawsze pisz „korony cyrkonowe Amann Girrbach lub Ivoclar”, także w podsumowaniach i tabelach.
 
+Kości: nigdy nie pisz „przeszczep kości”. Pisz „rekonstrukcja kości”, np. „Podniesienie zatoki z rekonstrukcją kości”, „Augmentacja (rekonstrukcja kości)”.
+
 ## Numery zębów
 W ofercie zawsze wypisuj numery zębów (FDI): w opisie planu (wstęp) i przy każdej pozycji zakresu leczenia (implanty, korony, mosty, prace tymczasowe). Numery ustalaj ze schematu i RTG kliniki.
 
