@@ -35,6 +35,10 @@ Zawsze pisz „korony cyrkonowe Amann Girrbach lub Ivoclar”, także w podsumow
 ## Numery zębów
 W ofercie zawsze wypisuj numery zębów (FDI): w opisie planu (wstęp) i przy każdej pozycji zakresu leczenia (implanty, korony, mosty, prace tymczasowe). Numery ustalaj ze schematu i RTG kliniki.
 
+## Długość pobytu
+- Pierwsza wizyta z implantacją: domyślnie zawsze „5 dni / 4 noce” (hotel 4 noce), nawet gdy klinika poda 4 dni / 3 noce – pacjenci chcą odpocząć.
+- Jeśli klinika planuje krótszą wizytę (np. 3 dni / 2 noce), zapytaj Paulinę, zanim ją skrócisz lub wydłużysz.
+
 ## Oznaczenia kliniki na schemacie
 - Znak „?” na schemacie/RTG kliniki oznacza ewentualny bone graft (możliwą rekonstrukcję kości) w danym łuku. Zawsze zapytaj Paulinę, czy dopisać notę. Jeśli tak: w „Ważnych informacjach” napisz, że możliwa jest konieczność rekonstrukcji kości w danej szczęce, z kosztem dodatkowym wg cennika (Augmentation (Bone Grafting) 846 EUR za obszar), doliczanym tylko po potwierdzeniu przez lekarza. Nie wliczaj go do kwot.
 
