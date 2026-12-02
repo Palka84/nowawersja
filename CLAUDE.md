@@ -41,7 +41,7 @@ W ofercie zawsze wypisuj numery zębów (FDI): w opisie planu (wstęp) i przy ka
 
 ## Oznaczenia kliniki na schemacie
 - Tylko konkretny znak: czerwony „?” z trzema poziomymi liniami pod nim (podkreślony) oznacza ewentualny bone graft (możliwą rekonstrukcję kości) w danym łuku. Sam „?” bez tych linii może oznaczać różne rzeczy – nie zgaduj.
-- Przy każdym znaku zapytania na schemacie/RTG kliniki zapytaj Paulinę, co oznacza, i zapisz tu nowe znaczenia, żeby nauczyć się je czytać.
+- Na razie przy KAŻDYM znaku zapytania na schemacie/RTG kliniki (także tym z trzema liniami) najpierw zapytaj Paulinę, co oznacza, zanim cokolwiek dopiszesz do oferty. Zapisuj tu nowe znaczenia, żeby nauczyć się je czytać.
 - Jeśli to bone graft i Paulina potwierdzi: w „Ważnych informacjach” napisz, że możliwa jest konieczność rekonstrukcji kości w danej szczęce, z kosztem dodatkowym wg cennika (Augmentation (Bone Grafting) 846 EUR za obszar), doliczanym tylko po potwierdzeniu przez lekarza. Nie wliczaj go do kwot.
 
 ## Starsze plany
