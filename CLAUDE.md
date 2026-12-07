@@ -31,6 +31,7 @@ Terminologia kliniki (wg Pauliny): Empress Veneer = pełna korona porcelanowa (E
 
 ## Nazewnictwo
 Zawsze pisz „korony cyrkonowe Amann Girrbach lub Ivoclar”, także w podsumowaniach i tabelach.
+Wyjaśnienie dla pacjentów (wg Pauliny): klinika dysponuje materiałami Amann Girrbach i Ivoclar. Zapis „lub” zostawia wybór, bo w zależności od rodzaju pracy są ograniczenia: najpierw laboratorium określa, które materiały można zastosować, a jeśli możliwe są oba, wybiera pacjent.
 
 Gwarancja na korony: pisz tylko „Korony cyrkonowe Amann Girrbach: 10 lat gwarancji producenta”. Nie pisz „Zolid”, „certyfikat oryginalności”, norm (EN ISO, MDR) ani „wyprodukowane w Austrii”.
 
