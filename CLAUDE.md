@@ -33,7 +33,7 @@ Terminologia kliniki (wg Pauliny): Empress Veneer = pełna korona porcelanowa (E
 Zawsze pisz „korony cyrkonowe Amann Girrbach lub Ivoclar”, także w podsumowaniach i tabelach.
 Wyjaśnienie dla pacjentów (wg Pauliny): klinika dysponuje materiałami Amann Girrbach i Ivoclar. Zapis „lub” zostawia wybór, bo w zależności od rodzaju pracy są ograniczenia: najpierw laboratorium określa, które materiały można zastosować, a jeśli możliwe są oba, wybiera pacjent.
 
-10-letnia gwarancja dotyczy tylko koron Amann Girrbach, nie Ivoclar – zawsze to zaznaczaj, gdy oferta lub odpowiedź mówi o gwarancji i o wyborze materiału.
+10-letnia gwarancja dotyczy tylko koron Amann Girrbach; korony Ivoclar mają 5 lat gwarancji kliniki – zawsze to zaznaczaj, gdy oferta lub odpowiedź mówi o gwarancji i o wyborze materiału.
 Gwarancja na korony: pisz tylko „Korony cyrkonowe Amann Girrbach: 10 lat gwarancji producenta”. Nie pisz „Zolid”, „certyfikat oryginalności”, norm (EN ISO, MDR) ani „wyprodukowane w Austrii”.
 
 Kości: nigdy nie pisz „przeszczep kości”. Pisz „rekonstrukcja kości”, np. „Podniesienie zatoki z rekonstrukcją kości” (Sinus Lifting & Bone Grafting) i „Rekonstrukcja kości (augmentacja)” (Augmentation (Bone Grafting)).
