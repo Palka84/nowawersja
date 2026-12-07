@@ -77,7 +77,7 @@ T = {
   war_lead='Po leczeniu otrzymujesz imienny Certyfikat Gwarancyjny kliniki Esnan, ważny 10 lat od daty wydania. Każdy implant ma dodatkowo Paszport implantu — oficjalny zapis marki, modelu i numeru seryjnego implantu. To dowód autentyczności i dokument, którego każdy przyszły dentysta będzie potrzebował do dalszej opieki.',
   pkg_h='Gwarancja 10 lat', pkg_s='Warunki gwarancji',
   pkg=['10 lat gwarancji kliniki Esnan — imienny Certyfikat Gwarancyjny z datą wydania i datą ważności, podpisany przez klinikę',
-       'Korony cyrkonowe Amann Girrbach (Zolid): 10 lat gwarancji producenta — certyfikat potwierdza oryginalny materiał wyprodukowany w Austrii zgodnie z EN ISO 13485:2016 i MDR 2017/745',
+       'Korony cyrkonowe Amann Girrbach: 10 lat gwarancji producenta',
        'Implanty: dożywotnia gwarancja producenta na wady materiałowe i produkcyjne',
        '2 lata opieki pozabiegowej Fly4Smile'],
   pkg_note='Zakres i wyłączenia gwarancji: esnandentalclinics.com/warranty (również pod kodem QR na certyfikacie).',
