@@ -51,6 +51,13 @@ W ofercie zawsze wypisuj numery zębów (FDI): w opisie planu (wstęp) i przy ka
 - Na razie przy KAŻDYM znaku zapytania na schemacie/RTG kliniki (także tym z trzema liniami) najpierw zapytaj Paulinę, co oznacza, zanim cokolwiek dopiszesz do oferty. Zapisuj tu nowe znaczenia, żeby nauczyć się je czytać.
 - Jeśli to bone graft i Paulina potwierdzi: w „Ważnych informacjach” napisz, że możliwa jest konieczność rekonstrukcji kości w danej szczęce, z kosztem dodatkowym wg cennika (Augmentation (Bone Grafting) 846 EUR za obszar), doliczanym tylko po potwierdzeniu przez lekarza. Nie wliczaj go do kwot.
 
+## Odpowiedzi do pacjentów
+- Pisz „badanie i diagnostyka na miejscu”, nigdy „tomografia”.
+- Kontakt w razie problemów: „z Fly4Smile” / „do nas”, nie „ze mną” (nie personalnie do Pauliny).
+- Znieczulenie: standardowo zabiegi (także implantacje) w znieczuleniu miejscowym. Sedacji nie zalecamy (możliwa tylko na wyraźne życzenie pacjenta), narkozy nie robimy – nie ma potrzeby. Inaczej tylko, jeśli zaleci to np. konsultacja kardiologiczna.
+- Zabieg chirurgiczny (implantacja) trwa zwykle maks. ok. 2 godziny – zwykle nie ma potrzeby dzielenia na krótsze sesje.
+- Szpitale: w okolicy kliniki jest wiele szpitali; szczegóły ustalamy indywidualnie, gdy pacjent przejdzie do konkretów.
+
 ## Starsze plany
 Nie wracaj do wcześniej przygotowanych planów i nie zmieniaj ich bez wyraźnej prośby Pauliny, nawet przy zmianie zasad.
 
