@@ -58,6 +58,9 @@ W ofercie zawsze wypisuj numery zębów (FDI): w opisie planu (wstęp) i przy ka
 - Zabieg chirurgiczny (implantacja) trwa zwykle maks. ok. 2 godziny – zwykle nie ma potrzeby dzielenia na krótsze sesje.
 - Szpitale: w okolicy kliniki jest wiele szpitali; szczegóły ustalamy indywidualnie, gdy pacjent przejdzie do konkretów.
 
+## Linki do opinii
+- W sekcji opinii w ofercie są dwa przyciski do opinii Fly4Smile w Google: https://maps.app.goo.gl/8K3caWcMiL2NKZZ58 oraz (od 13.12.2026) https://maps.app.goo.gl/5JZ6hsNera4yiTd29. Generator dodaje oba automatycznie.
+
 ## Starsze plany
 Nie wracaj do wcześniej przygotowanych planów i nie zmieniaj ich bez wyraźnej prośby Pauliny, nawet przy zmianie zasad.
 

@@ -111,7 +111,7 @@ T = {
   map_note='Schemat poglądowy. Odległość drogowa wg Map Google: ok. 7 km.', km='ok. 7 km autem',
   hotel='Hotel', clinic='Klinika', city='Stambuł',
   hotel_btn='Hotel w Mapach Google ↗', clinic_btn='Klinika w Mapach Google ↗', route_btn='Pokaż trasę hotel → klinika ↗',
-  rev_tag='Opinie pacjentów', rev_more='Zobacz wszystkie opinie o Fly4Smile w Google ↗', rev_h2='Co mówią nasi <span class="accent">pacjenci</span>',
+  rev_tag='Opinie pacjentów', rev_more='Zobacz wszystkie opinie o Fly4Smile w Google ↗', rev_more2='Więcej opinii o Fly4Smile w Google ↗', rev_h2='Co mówią nasi <span class="accent">pacjenci</span>',
   reviews=[(10, 'Wilhelm', '22%', 'Pełna rekonstrukcja uśmiechu', 'Na Paulinę trafiłem szukając rozwiązania swoich problemów zdrowotnych na YouTube i od razu wiedziałem, że to osoba, której mogę powierzyć swoje zdrowie. Paulina zorganizowała wszystko: przeloty, transport w Turcji, hotel, dodatkowe ubezpieczenie. Klinika, profesjonalny personel i przebieg leczenia przerosły moje oczekiwania.'),
            (11, 'Tomek', '30%', 'Pełna metamorfoza uśmiechu', 'Od początku do końca mogłem liczyć na Twoje wsparcie, cierpliwość i pełne zaangażowanie, dzięki czemu mój pobyt w Turcji oraz cały proces leczenia przebiegły spokojnie i bez stresu.'),
            (12, 'Weronika', '30%', 'Pełna metamorfoza uśmiechu', 'Paulina była zawsze dostępna pod telefonem i zadbała o to, żeby wszystko było dobrze zorganizowane. Klinika zrobiła na mnie bardzo dobre wrażenie — profesjonalna, czysta i wszystko przebiegło bezproblemowo. Szczerze polecam!'),
@@ -209,7 +209,7 @@ T = {
   map_note='Illustrative diagram. Road distance according to Google Maps: approx. 7 km.', km='approx. 7 km by car',
   hotel='Hotel', clinic='Clinic', city='Istanbul',
   hotel_btn='Hotel on Google Maps ↗', clinic_btn='Clinic on Google Maps ↗', route_btn='Show route hotel → clinic ↗',
-  rev_tag='Patient reviews', rev_more='See all Fly4Smile reviews on Google ↗', rev_h2='What our <span class="accent">patients say</span>',
+  rev_tag='Patient reviews', rev_more='See all Fly4Smile reviews on Google ↗', rev_more2='More Fly4Smile reviews on Google ↗', rev_h2='What our <span class="accent">patients say</span>',
   reviews=[(10, 'Wilhelm', '22%', 'Full smile reconstruction', 'I found Paulina on YouTube while looking for a solution to my health problems, and I knew right away she was someone I could trust with my health. Paulina organised everything: flights, transport in Turkey, the hotel, additional insurance. The clinic, the professional staff and the course of treatment exceeded my expectations.'),
            (11, 'Tomek', '30%', 'Full smile makeover', 'From start to finish I could count on your support, patience and full commitment, which made my stay in Turkey and the whole treatment calm and stress-free.'),
            (12, 'Weronika', '30%', 'Full smile makeover', 'Paulina was always available by phone and made sure everything was well organised. The clinic made a very good impression on me — professional, clean, and everything went smoothly. I sincerely recommend it!'),
@@ -482,7 +482,7 @@ def build(lang, imgs):
   <span class="tag">{t['rev_tag']}</span>
   <h2>{t['rev_h2']}</h2>
   <div class="rv-grid">{revs}</div>
-  <div class="inline-cta"><a class="btn btn-navy" href="https://maps.app.goo.gl/8K3caWcMiL2NKZZ58">{t['rev_more']}</a></div>
+  <div class="inline-cta" style="display:flex;flex-wrap:wrap;gap:10px;"><a class="btn btn-navy" href="https://maps.app.goo.gl/8K3caWcMiL2NKZZ58">{t['rev_more']}</a><a class="btn btn-navy" href="https://maps.app.goo.gl/5JZ6hsNera4yiTd29">{t['rev_more2']}</a></div>
 </div></div>
 
 <div class="section" id="sec-video" style="padding-bottom:var(--gap);"><div class="wrap">
