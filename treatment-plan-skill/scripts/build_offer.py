@@ -152,14 +152,14 @@ T = {
   c1='Zirconia crown on implant (Amann Girrbach / Ivoclar) · teeth 16, 15, 14, 13, 12, 11, 21, 22, 23, 24, 25, 26',
   c2='Zirconia crown (Amann Girrbach / Ivoclar) · teeth 46, 45, 44, 43, 42, 41, 31, 32, 33, 34, 35',
   c3='Zirconia crown on implant (Amann Girrbach / Ivoclar) · tooth 36',
-  stage_cost='Stage cost', p1='€4,766.00', p2='€6,206.00',
-  includes='The price of each stage includes: treatment, accommodation, airport–hotel–clinic transfers and a dedicated coordinator. A companion can stay in the same room at no extra cost.',
+  stage_cost='Visit cost', p1='€4,766.00', p2='€6,206.00',
+  includes='The price of each visit includes: treatment, accommodation, airport–hotel–clinic transfers and a dedicated coordinator. A companion can stay in the same room at no extra cost.',
   tl=[('Stage I', '4 days / 4 nights'), ('Healing period', 'approx. 5 months'), ('Stage II', '7 days / 6 nights')],
   price_tag='Pricing', price_h2='Cost and <span class="accent">payment schedule</span>',
   th=['Stage', 'Stage cost', 'Deposit', 'Payable on site'],
   rows=[('Stage I', '€4,766.00', '€410.00', '€4,356.00'), ('Stage II', '€6,206.00', '€620.00', '€5,586.00')],
   total_l='Total cost of treatment and stay', total='€10,972.00',
-  dep_note='The deposit covers accommodation and organisational costs and is part of the cost of the given stage.',
+  dep_note='The deposit covers accommodation and organisational costs and is part of the cost of the given visit.',
   info_h='Important information',
   info=['This offer is valid for 30 days from the date it was prepared. After that, the price and availability of dates may change.',
         'The treatment plan is preliminary and may change after X-rays and a clinical examination on site.',
@@ -173,12 +173,14 @@ T = {
   cta_b='Ready for the first step?', cta_s='Accept the plan and choose your dates — we always confirm them with you.',
   cta_q='I have questions — message the coordinator',
   war_tag='Warranty', war_h2='Proof, not <span class="accent">promises</span>',
-  war_lead='Every implant comes with an Implant Passport — an official record of the brand, model and serial number of the implant placed in your mouth. It is your proof of authenticity and a document every future dentist will need for follow-up care.',
-  pkg_h='Standard Package', pkg_s='Warranty terms',
-  pkg=['Lifetime implant manufacturer warranty against material and manufacturing defects',
-       '5-year clinic warranty on all dental work',
+  war_lead='After treatment you receive a personal Esnan clinic Warranty Certificate, valid for 10 years from the date of issue. Every implant also comes with an Implant Passport — an official record of the brand, model and serial number of the implant. It is your proof of authenticity and a document every future dentist will need for follow-up care.',
+  pkg_h='10-year warranty', pkg_s='Warranty terms',
+  pkg=['10-year Esnan clinic warranty — a personal Warranty Certificate with the date of issue and expiry, signed by the clinic',
+       'Amann Girrbach zirconia crowns: 10-year manufacturer warranty',
+       'Implants: lifetime manufacturer warranty against material and manufacturing defects',
        '2 years of Fly4Smile aftercare'],
-  pkg_note='Detailed warranty terms are set by the clinic.',
+  pkg_note='Warranty scope and exclusions: esnandentalclinics.com/warranty-conditions',
+  sum_l='Total', dep_all='Total deposits', site_all='Total payable on site — treatment price after discount',
   about_tag='About the clinic', about_h2='Esnan Dental Clinics — Skyland',
   maps='See the clinic and patient reviews on Google Maps ↗',
   stats=[('2007', 'year Esnan was founded'), ('1.2M', 'patients since 2007'), ('JCI', 'international quality accreditation')],
@@ -309,18 +311,21 @@ def build(lang, imgs):
     meta = ''.join(f'<div{" class=\"valid\"" if i == 4 else ""}><span>{k}</span>{v}</div>' for i, (k, v) in enumerate(t['meta']))
     item = lambda jaw, txt, q: f'<div class="item"><div><small>{jaw}</small>{txt}</div><div class="q">{q}</div></div>'
     rows = ''.join(f'<tr><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td></tr>' for a, b, c, d in t['rows'])
-    def _num(x): return float(x.replace('€', '').replace('EUR', '').replace('\xa0', '').replace(' ', '').replace(',', '.'))
+    def _num(x):
+        x = x.replace('€', '').replace('EUR', '').replace('\xa0', '').replace(' ', '')
+        return float(x.replace(',', '') if lang == 'en' else x.replace(',', '.'))
     def _fmt(v):
+        if lang == 'en': return '€' + f'{v:,.2f}'
         s_ = f'{v:,.2f}'.replace(',', ' ').replace('.', ',')
         return '€' + s_
     SUMNOTE = ''
     if not P.get('opcje') and len(t['rows']) > 1:
         _k = sum(_num(r[1]) for r in t['rows']); _z = sum(_num(r[2]) for r in t['rows']); _m = sum(_num(r[3]) for r in t['rows'])
-        rows += f'<tr class="pay-sum"><td>Razem</td><td>{_fmt(_k)}</td><td>{_fmt(_z)}</td><td>{_fmt(_m)}</td></tr>'
+        rows += f'<tr class="pay-sum"><td>{t.get('sum_l','Razem')}</td><td>{_fmt(_k)}</td><td>{_fmt(_z)}</td><td>{_fmt(_m)}</td></tr>'
     if not P.get('opcje'):
         _z = sum(_num(r[2]) for r in t['rows']); _m = sum(_num(r[3]) for r in t['rows'])
-        SUMNOTE = (f'<div class="pay-note"><div><span>Zaliczki łącznie</span><b>{_fmt(_z)}</b></div>'
-                   f'<div><span>Na miejscu łącznie — cena leczenia po zniżce</span><b>{_fmt(_m)}</b></div></div>')
+        SUMNOTE = (f'<div class="pay-note"><div><span>{t.get('dep_all','Zaliczki łącznie')}</span><b>{_fmt(_z)}</b></div>'
+                   f'<div><span>{t.get('site_all','Na miejscu łącznie — cena leczenia po zniżce')}</span><b>{_fmt(_m)}</b></div></div>')
     else:
         SUMNOTE = None  # options: payment block built per option below
     info = ''.join(f'<li>{x}</li>' for x in t['info'])
@@ -373,9 +378,9 @@ def build(lang, imgs):
             _r += f'<tr class="dt-v"><td colspan="4">{v["tytul"]} · {v["pobyt"]}</td></tr>'
             for r in v['koszt_leczenia']['wiersze'] + v['koszty_organizacyjne']['wiersze']:
                 _r += '<tr>' + ''.join(f'<td>{c}</td>' for c in r) + '</tr>'
-            _r += f'<tr class="dt-sum"><td colspan="3">Razem — {v["krotko"]}</td><td>{v["koszt"]}</td></tr>'
+            _r += f'<tr class="dt-sum"><td colspan="3">{t.get('sum_l','Razem')} — {v["krotko"]}</td><td>{v["koszt"]}</td></tr>'
         if not P.get('opcje'):
-            _r += f'<tr class="dt-sum dt-all"><td colspan="3">Całkowity koszt leczenia i pobytu</td><td>{t["total"]}</td></tr>'
+            _r += f'<tr class="dt-sum dt-all"><td colspan="3">{t['total_l']}</td><td>{t["total"]}</td></tr>'
         FULL = ('<div class="dtw"><h4 class="dt-h">Szczegółowa wycena — wszystkie pozycje</h4><table class="dt"><tr><th>Pozycja</th><th>Ilość</th><th>Cena jedn.</th><th>Łącznie</th></tr>' + _r + '</table></div>')
     TOTALS = ''.join('<div class="total"' + (_st if k else '') + f'><span>{a}</span><b>{b}</b></div>' for k, (a, b) in enumerate(_tot))
     if SUMNOTE is None:
@@ -389,12 +394,12 @@ def build(lang, imgs):
         for gi, (g, rs) in enumerate(groups.items()):
             _k = sum(_num(r[1]) for r in rs); _z = sum(_num(r[2]) for r in rs); _m = sum(_num(r[3]) for r in rs)
             body_rows = ''.join('<tr><td>' + (lambda x: x[:1].upper() + x[1:])(r[0].split(' — ', 1)[1] if ' — ' in r[0] else r[0]) + '</td>' + ''.join(f'<td>{c}</td>' for c in r[1:]) + '</tr>' for r in rs)
-            body_rows += f'<tr class="pay-sum"><td>Razem</td><td>{_fmt(_k)}</td><td>{_fmt(_z)}</td><td>{_fmt(_m)}</td></tr>'
+            body_rows += f'<tr class="pay-sum"><td>{t.get('sum_l','Razem')}</td><td>{_fmt(_k)}</td><td>{_fmt(_z)}</td><td>{_fmt(_m)}</td></tr>'
             _lbl = (P.get('opcje')[gi].get('nazwa') if gi < len(P.get('opcje')) else g)
             PAYBLOCK += (f'<h3 class="pay-opt">{_lbl}</h3><table class="pay"><tr>{_th}</tr>{body_rows}</table>'
-                         f'<div class="total"><span>Całkowity koszt leczenia i pobytu — {g.lower()}</span><b>{_fmt(_k)}</b></div>'
-                         f'<div class="pay-note"><div><span>Zaliczki łącznie — {g.lower()}</span><b>{_fmt(_z)}</b></div>'
-                         f'<div><span>Na miejscu łącznie — cena leczenia po zniżce</span><b>{_fmt(_m)}</b></div></div>')
+                         f'<div class="total"><span>{t['total_l']} — {g.lower()}</span><b>{_fmt(_k)}</b></div>'
+                         f'<div class="pay-note"><div><span>{t.get('dep_all','Zaliczki łącznie')} — {g.lower()}</span><b>{_fmt(_z)}</b></div>'
+                         f'<div><span>{t.get('site_all','Na miejscu łącznie — cena leczenia po zniżce')}</span><b>{_fmt(_m)}</b></div></div>')
     else:
         PAYBLOCK = (f'<table class="pay"><tr>' + ''.join(f'<th>{h}</th>' for h in t['th']) + f'</tr>{rows}</table>' + TOTALS + SUMNOTE)
     PLAN += '<div class="timeline">' + ''.join(f'<div class="tl"><i></i><b>{a}</b><span>{b}</span></div>' for a, b in P['os_czasu']) + '</div>'
@@ -521,17 +526,24 @@ def uri(fn, base=IMG):
     path = fn if os.path.isabs(fn) else os.path.join(base, fn)
     mime = 'image/png' if path.endswith('.png') else 'image/jpeg'
     return f'data:{mime};base64,' + base64.b64encode(open(path, 'rb').read()).decode()
-# dane pacjenta -> pola templateu PL
-t = T['pl']
+# dane pacjenta -> pola templateu (PL domyślnie, EN gdy "jezyk": "en")
+LANG = P.get('jezyk', P.get('language', 'pl'))
+t = T[LANG]
 t['wa_accept'] = f'Dzień dobry, akceptuję plan leczenia ({CASE}) i chcę zarezerwować termin.'
 t['wa_q'] = f'Dzień dobry, mam pytanie do mojego planu leczenia ({CASE}).'
 t['meta'] = [('Klinika', 'Esnan Skyland'), ('Przygotowano dla', CASE), ('Koordynator', P.get('koordynator', 'Paulina Ayla')),
              ('Data', P['data']), ('Oferta ważna do', P['wazna_do'])]
+if LANG == 'en':
+    t['wa_accept'] = f'Hello, I accept my treatment plan ({CASE}) and would like to book my dates.'
+    t['wa_q'] = f'Hello, I have a question about my treatment plan ({CASE}).'
+    t['meta'] = [('Clinic', 'Esnan Skyland'), ('Prepared for', CASE), ('Coordinator', P.get('koordynator', 'Paulina Ayla')),
+                 ('Date', P['data']), ('Offer valid until', P['wazna_do'])]
+    if P.get('szczegolowa'): t['plan_h2'] = 'Detailed <span class="accent">treatment plan</span>'
 t['plan_intro'] = P['opis']
 G = P.get('gwarancja') or {}
 for k_json, k_t in (('lead', 'war_lead'), ('naglowek', 'pkg_h'), ('podtytul', 'pkg_s'), ('punkty', 'pkg'), ('uwaga', 'pkg_note'), ('opis_obrazu', 'passport_alt')):
     if k_json in G: t[k_t] = G[k_json]
-if P.get('szczegolowa'): t['plan_h2'] = 'Szczegółowy <span class="accent">plan leczenia</span>'
+if P.get('szczegolowa') and LANG == 'pl': t['plan_h2'] = 'Szczegółowy <span class="accent">plan leczenia</span>'
 if P.get('naglowek_planu'): t['plan_h2'] = P['naglowek_planu']
 if P.get('podtytul'): t['sub'] = P['podtytul']
 t['rows'] = [tuple(r) for r in P['platnosci']['wiersze']]
@@ -552,6 +564,6 @@ if P.get('opcje'):
 else:
     for i, v in enumerate(P['wizyty']): imgs['chart_%d' % i] = uri(v['schemat'], PJDIR)
 os.makedirs(OUT, exist_ok=True)
-p = os.path.join(OUT, 'oferta-esnan-pl-' + CASE.replace(' ', '-') + '.html')
-open(p, 'w', encoding='utf-8').write(build('pl', imgs))
+p = os.path.join(OUT, f'oferta-esnan-{LANG}-' + CASE.replace(' ', '-') + '.html')
+open(p, 'w', encoding='utf-8').write(build(LANG, imgs))
 print(p, os.path.getsize(p) // 1024, 'KB')
