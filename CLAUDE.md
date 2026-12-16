@@ -42,6 +42,9 @@ Kości: nigdy nie pisz „przeszczep kości”. Pisz „rekonstrukcja kości”,
 ## Numery zębów
 W ofercie zawsze wypisuj numery zębów (FDI): w opisie planu (wstęp) i przy każdej pozycji zakresu leczenia (implanty, korony, mosty, prace tymczasowe). Numery ustalaj ze schematu i RTG kliniki.
 
+## Ekstrakcje
+- Ekstrakcje przy implantach: jeśli zęby usuwa się tylko w miejscach, gdzie wstawiamy implanty i robimy pracę, klinika nie liczy za te ekstrakcje. Nie pytaj o nie i nie zgłaszaj ich braku w wycenie jako problemu. Płatne są tylko ekstrakcje w innych miejscach (wtedy są w wycenie kliniki).
+
 ## Długość pobytu
 - Pierwsza wizyta z implantacją: domyślnie zawsze „5 dni / 4 noce” (hotel 4 noce), nawet gdy klinika poda 4 dni / 3 noce – pacjenci chcą odpocząć.
 - Jeśli klinika planuje krótszą wizytę (np. 3 dni / 2 noce), zapytaj Paulinę, zanim ją skrócisz lub wydłużysz.
