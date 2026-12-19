@@ -27,6 +27,7 @@ Terminologia kliniki (wg Pauliny): Empress Veneer = pełna korona porcelanowa (E
 ## Koordynator
 - Domyślnie koordynator jest zawsze polskojęzyczny. Anglojęzycznego liczymy tylko wtedy, gdy Paulina wyraźnie powie, że u danego pacjenta jest anglojęzyczny.
 - Koordynator anglojęzyczny = 0 EUR za koordynatora (zaliczka = sam hotel). W ofercie piszemy „opieka anglojęzycznego koordynatora”, a w nocie o zaliczce tylko „Zaliczka obejmuje zakwaterowanie…”.
+- Koordynator turecko- lub anglojęzyczny (np. pacjent pochodzenia tureckiego) = 0 EUR. W JSON ustaw `"koordynator_jezyk": "turecko- lub anglojęzycznego"`: generator wpisze „opieka turecko- lub anglojęzycznego koordynatora”, a w nocie o zaliczce tylko zakwaterowanie.
 - Polskojęzyczny: 300 EUR, gdy płatność w klinice za wizytę > 2500 EUR, w przeciwnym razie 200 EUR, chyba że Paulina poda inaczej.
 
 ## Nazewnictwo

@@ -549,6 +549,12 @@ if P.get('podtytul'): t['sub'] = P['podtytul']
 t['rows'] = [tuple(r) for r in P['platnosci']['wiersze']]
 if P['platnosci'].get('naglowki'): t['th'] = P['platnosci']['naglowki']
 t['total'] = P['platnosci']['razem'] if isinstance(P['platnosci']['razem'], str) else ''
+if P.get('koordynator_jezyk') and LANG == 'pl':
+    # np. "turecko- lub anglojęzycznego" -> koordynator 0 EUR, zaliczka = sam hotel
+    kj = P['koordynator_jezyk']
+    t['includes'] = t['includes'].replace('polskojęzycznego', kj)
+    t['info'] = [s.replace('polskojęzycznego', kj) for s in t['info']]
+    t['dep_note'] = 'Zaliczka obejmuje zakwaterowanie i stanowi część kosztu danej wizyty.'
 if P.get('dodatkowe_informacje'):
     t['info'] = t['info'] + P['dodatkowe_informacje']
 imgs = {0: uri('00.png')}
