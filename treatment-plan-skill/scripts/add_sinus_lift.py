@@ -2,7 +2,7 @@
 and the caption "Podniesienie zatoki — prawa/lewa strona" (Polish offer text; "en" = English caption).
 The drawing sits above tooth 16 (patient's right = left side of the image) and/or 26.
 Usage:
-  python3 add_sinus_lift.py <chart.jpg|png> <sinus_lift_one_side.png> <output.jpg> right|left|both [pl|en]
+  python3 add_sinus_lift.py <chart.jpg|png> <sinus_lift_one_side.png> <output.jpg> right|left|both [pl|en|tr]
   (Polish aliases prawa|lewa|obie also accepted)
 Sinus drawing: Drive › Sinus Lift – Podniesienie zatoki › sinus_lift_one_side.png
 (wide sinus lift: wide_sinus_lift_one_side.png)."""
@@ -12,7 +12,8 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 chart, sinus, out, side = sys.argv[1:5]
 lang = sys.argv[5] if len(sys.argv) > 5 else "pl"
 LAB = {"pl": ("Podniesienie zatoki — prawa strona", "Podniesienie zatoki — lewa strona"),
-       "en": ("Sinus lift — right side", "Sinus lift — left side")}[lang]
+       "en": ("Sinus lift — right side", "Sinus lift — left side"),
+       "tr": ("Sinüs lifting — sağ taraf", "Sinüs lifting — sol taraf")}[lang]
 ch = Image.open(chart).convert("RGB")
 SL = Image.open(sinus).convert("RGBA"); SL = SL.crop(SL.getbbox())
 W = ch.width; k = W / 2400                      # layout designed for a 2400 px wide chart

@@ -33,7 +33,7 @@ def _pl(o, parent=None):
 P = _pl(P)
 PJDIR = os.path.dirname(os.path.abspath(PJSON))
 TPL = os.path.join(HERE, '..', 'template', 'offer_template_v5.html')
-SRC = {'pl': TPL, 'en': TPL}
+SRC = {'pl': TPL, 'en': TPL, 'tr': TPL}
 PHONE_TXT = '+44 7520 636 317'
 PHONE = '447520636317'
 CASE = P['pacjent']
@@ -229,6 +229,88 @@ T = {
  ),
 }
 
+# Turkish offer texts (start from English, override every patient-facing string)
+T['tr'] = dict(T['en'])
+T['tr'].update(
+  lang='tr',
+  title='Tedavi planı — Esnan Dental Clinics Skyland | Fly4Smile',
+  tag='Tedavi planı', h1='Yeni gülüşünüz İstanbul’da başlıyor',
+  sub='Esnan Dental Clinics — Skyland ile birlikte hazırlanan kişisel implant ve protez tedavi planı.',
+  accept_btn='Planı kabul ediyorum — WhatsApp’tan yazın →', costs_btn='Maliyetleri gör',
+  plan_tag='Tedavi planı', plan_h2='İmplant ve protez <span class="accent">tedavi planı</span>',
+  stage_cost='Ziyaret ücreti',
+  includes='Her ziyaretin fiyatına dahildir: diş tedavisi, konaklama, havalimanı–otel–klinik transferleri ve özel bir koordinatörün desteği. Refakatçiniz aynı odada ek ücret ödemeden kalabilir.',
+  price_tag='Fiyatlandırma', price_h2='Maliyet ve <span class="accent">ödeme planı</span>',
+  th=['Ziyaret', 'Ücret', 'Ön ödeme', 'Klinikte ödenecek'],
+  total_l='Tedavi ve konaklamanın toplam maliyeti',
+  dep_note='Ön ödeme konaklamayı ve organizasyon masraflarını kapsar ve ilgili ziyaretin ücretinin bir parçasıdır.',
+  info_h='Önemli bilgiler',
+  info=['Bu teklif hazırlandığı tarihten itibaren 30 gün geçerlidir. Bu sürenin sonunda fiyat ve tarih müsaitliği değişebilir.',
+        'Tedavi planı ön plandır; klinikte yapılacak röntgen ve muayeneden sonra değişebilir.',
+        'Hesaplamada gecelik 60 EUR konaklama ücreti esas alınmıştır — fiyat, konaklama tarihlerine göre değişir.',
+        'Havalimanı – otel – klinik – otel – havalimanı transferleri ve özel bir koordinatörün desteği her ziyaretin fiyatına dahildir. Refakatçiniz aynı odada ek ücret ödemeden kalabilir.',
+        'Fiyata uçak biletleri dahil değildir — uçuşlar hasta tarafından ayarlanır.',
+        'Klinikte ödeme nakit veya kartla yapılabilir. Kart: yalnızca fiziksel kart (temassız ödeme yok), işlem TRY olarak yapılır, %2 banka komisyonu uygulanır.'],
+  next_h='Sonraki adımlar? <span class="accent">3 kolay adım</span>',
+  steps=[('Planı kabul edersiniz', 'Aşağıdaki butona tek dokunuşla bize WhatsApp’tan yazın.'),
+         ('Tarih seçer, uçak biletinizi alırsınız', 'Tarihinizi klinikle teyit ederiz, siz de bize uçuş saatlerinizi gönderirsiniz.'),
+         ('Ön ödemeyi yapar ve gelirsiniz', 'Otelinizi ve randevularınızı ayarlar, sizi havalimanından alırız — gerisini biz hallederiz.')],
+  cta_b='İlk adıma hazır mısınız?', cta_s='Planı kabul edin ve tarihinizi seçin — tarihi her zaman sizinle birlikte teyit ederiz.',
+  cta_q='Sorularım var — koordinatöre yazın',
+  war_tag='Garanti', war_h2='Vaat değil, <span class="accent">kanıt</span>',
+  war_lead='Tedaviden sonra, düzenlenme tarihinden itibaren 10 yıl geçerli, adınıza düzenlenmiş Esnan Klinik Garanti Sertifikası alırsınız. Her implant için ayrıca bir İmplant Pasaportu verilir — implantın markasını, modelini ve seri numarasını gösteren resmi kayıt. Bu, orijinalliğin kanıtıdır ve ileride sizi tedavi edecek her diş hekiminin ihtiyaç duyacağı bir belgedir.',
+  pkg_h='10 yıl garanti', pkg_s='Garanti koşulları',
+  pkg=['Esnan kliniğinin 10 yıl garantisi — düzenlenme ve geçerlilik tarihlerini içeren, klinik tarafından imzalanmış kişisel Garanti Sertifikası',
+       'Amann Girrbach zirkonyum kronlar: 10 yıl üretici garantisi',
+       'İmplantlar: malzeme ve üretim hatalarına karşı ömür boyu üretici garantisi',
+       'Fly4Smile’dan 2 yıl tedavi sonrası destek'],
+  pkg_note='Garanti kapsamı ve istisnalar: esnandentalclinics.com/warranty-conditions',
+  sum_l='Toplam', dep_all='Toplam ön ödeme', site_all='Klinikte ödenecek toplam — indirimli tedavi fiyatı',
+  about_tag='Klinik hakkında',
+  maps='Kliniği ve hasta yorumlarını Google Haritalar’da görün ↗',
+  stats=[('2007', 'Esnan’ın kuruluş yılı'), ('1,2 milyon', '2007’den bu yana hasta'), ('JCI', 'uluslararası kalite akreditasyonu')],
+  about_p='Esnan, 2007’den bu yana hizmet veren, İstanbul’daki bir diş klinikleri zinciridir. Skyland ana kliniğidir: implantoloji, protez, cerrahi ve periodontoloji tek çatı altında, kendi dijital laboratuvarıyla (3D tarayıcılar, CAD/CAM, dijital röntgen).',
+  cert_tag='Ödüller ve sertifikalar', cert_h2='Sertifikalar ve <span class="accent">başarılar</span>',
+  cert_lead='Sadece pazarlama iddiaları değil — bağımsız olarak doğrulanabilen akreditasyonlar.',
+  certs=[('cert_img_p4_0', 'JCI sertifikası — Esnan Dental Clinics', 'JCI Akreditasyonu', 'Ambulatory Care · 1 Temmuz 2029’a kadar geçerli',
+          ['JCI (Joint Commission International), <span class="hl">dünyanın en prestijli uluslararası sağlık akreditasyonlarından biridir</span>. Duvara asılan sıradan bir sertifika değildir — kurum; hasta güvenliği, tıbbi prosedürler, sterilizasyon ve risk yönetimi açısından sıkı bir denetimden geçer ve akreditasyon düzenli olarak yenilenmelidir.',
+           '<span class="hl">Esnan, Türkiye’de JCI akreditasyonuna sahip tek özel diş kliniğidir.</span>',
+           'Bu, Esnan’ın seviyesini en iyi şekilde gösterir: sıradan bir muayenehane değil, dünyanın önde gelen sağlık kuruluşlarının uyguladığı uluslararası kalite ve güvenlik standartlarına göre çalışan bir diş kliniği.']),
+         ('cert_img_p5_1', 'Highest Volume Clinic Türkiye 2025 — Straumann Group ve Medentika', 'Highest Volume Clinic — Türkiye 2025', 'Straumann Group · bir yılda 15.000+ implant',
+          ['Bu ödül kliniğin kendisinden değil, <b>doğrudan implant üreticileri Straumann Group ve Medentika’dan</b> gelmektedir.',
+           'Esnan, <span class="hl">15.000’den fazla Straumann ve 13.000 Medentika implantı</span> ile 2025 yılında Türkiye’de en yüksek implant hacmine sahip klinik seçilmiştir.',
+           'Bu, <b>somut ve ölçülebilir bir deneyimdir</b>. Sizin için anlamı şudur: implantolojinin ara sıra yapılan bir işlem değil, çok büyük ölçekte günlük bir uygulama olduğu bir ekip tarafından tedavi edilirsiniz.']),
+         ('cert_img_p5_0', 'Esnan — Amann Girrbach’ın dünyadaki ilk Diamond Partner’ı', 'Diamond Partner', 'Amann Girrbach · dünyada bir ilk',
+          ['Esnan, dijital diş protezi teknolojileri ve malzemeleri alanında önde gelen üreticilerden Amann Girrbach’ın Diamond Partner statüsünü alan <span class="hl">dünyadaki ilk klinik</span> olmuştur.',
+           '<b>Bu sizin için ne anlama geliyor?</b> Her şeyden önce <b>kron ve protez üretiminde en yeni teknolojilere</b> erişim, tasarım ve uyumda çok yüksek hassasiyet ve kalıcı dişlerinizin daha hızlı üretilmesi.',
+           '<span class="hl">Pratikte: daha fazla hassasiyet, daha iyi uyum ve kalıcı gülüşünüz için daha kısa bekleme süresi.</span>'])],
+  chips=['JCI (2026–2029)', 'Straumann® Highest Volume Clinic 2025', 'Medentika 13.000+ implant', 'Dünyada ilk Diamond Partner — Amann Girrbach'],
+  badges=['Amann Girrbach’ın dünyadaki ilk Diamond Partner’ı', 'Straumann Group: 2025’te Türkiye’de en çok implant yapılan klinik (15.000+)'],
+  src_l='Kaynaklar', src_tail='Hasta sayıları kliniğin verilerine dayanmaktadır.',
+  col_alt=['Esnan Skyland klinik içi', 'Klinik resepsiyonu', 'Dinlenme alanı'],
+  loc_tag='Konum', loc_h2='Otel ve klinik — <span class="accent">birbirine yakın</span>',
+  loc_lead='Konaklamanızı genellikle Şişli’deki Icon Hotel Bomonti’de ayarlıyoruz. Otel–klinik–otel transferleri fiyata dahildir, yolu kendiniz bulmak zorunda kalmazsınız.',
+  map_note='Temsili şema. Google Haritalar’a göre karayolu mesafesi: yaklaşık 7 km.', km='arabayla yaklaşık 7 km',
+  hotel='Otel', clinic='Klinik', city='İstanbul',
+  hotel_btn='Otel Google Haritalar’da ↗', clinic_btn='Klinik Google Haritalar’da ↗', route_btn='Otel → klinik rotasını göster ↗',
+  rev_tag='Hasta yorumları', rev_more='Fly4Smile’ın tüm Google yorumlarını görün ↗', rev_more2='Google’da daha fazla Fly4Smile yorumu ↗',
+  rev_h2='Hastalarımız <span class="accent">ne diyor</span>',
+  reviews=[(10, 'Wilhelm', '22%', 'Tam gülüş rekonstrüksiyonu', 'Sağlık sorunlarıma YouTube’da çözüm ararken Paulina’yı buldum ve sağlığımı emanet edebileceğim biri olduğunu hemen anladım. Paulina her şeyi organize etti: uçuşlar, Türkiye’deki ulaşım, otel, ek sigorta. Klinik, profesyonel ekip ve tedavi süreci beklentilerimin üzerindeydi.'),
+           (11, 'Tomek', '30%', 'Tam gülüş tasarımı', 'Baştan sona desteğinize, sabrınıza ve tam ilginize güvenebildim; bu sayede Türkiye’deki kalışım ve tüm tedavi süreci sakin ve stressiz geçti.'),
+           (12, 'Weronika', '30%', 'Tam gülüş tasarımı', 'Paulina her zaman telefonla ulaşılabilir durumdaydı ve her şeyin iyi organize edilmesini sağladı. Klinik üzerimde çok iyi bir izlenim bıraktı — profesyonel, temiz ve her şey sorunsuz geçti. İçtenlikle tavsiye ederim!'),
+           (14, 'Beata', '25%', 'Tam gülüş rekonstrüksiyonu', 'Çok güzel ve temiz bir klinik, doktorlar yüzde yüz profesyonel. Paulina’ya teşekkürler, çok yardımcı oldu — hizmetlerinden yararlanmanızı tavsiye ederim.')],
+  vid_tag='Kendi gözlerinizle görün', vid_h2='Gelmeden önce <span class="accent">izlemeye değer</span>',
+  vid_p='YouTube kanalımda gerçek hasta hikâyelerini paylaşıyor ve Türkiye’deki tedavinin nasıl ilerlediğini adım adım anlatıyorum — tıbbi jargon olmadan ve zor konuları saklamadan. Videolar Lehçedir; otomatik çevrilmiş altyazılar mevcuttur.',
+  vid_more='Fly4Smile kanalında daha fazla hasta hikâyesi →', watch='YouTube’da izle',
+  videos=[('sFxOVJNxHsE', 'Kronlar ve implant — İngiltere’de yaşayan bir hastanın hikâyesi', 'Tedavi sürecinin tamamını hastanın gözünden görün — plandan nihai sonuca kadar.'),
+          ('o89SVaGqhac', 'İmplant markası neden önemlidir ve hangi sistemler tercih edilmeli', 'Her implant sistemi aynı kaliteyi, parça bulunabilirliğini ve uzun vadeli öngörülebilirliği sunmaz. Popüler markaların farklarını ve planınızda neden Medentika by Straumann implantlar olduğunu anlatıyorum.'),
+          ('TG6kRoWFYkg', 'Diş kronları — hangileri gerçekten 10+ yıl dayanır?', 'Monolitik zirkonyum, porselen, cam seramik: kronlara yıllar içinde ne olur ve planınızda neden Amann Girrbach ve Ivoclar sistemlerinden zirkonyum kronlar var.')],
+  f_contact='İLETİŞİM', f_clinic='KLİNİK', f_seat='Merkez',
+  f_cta_h='Bir sonraki adıma hazır mısınız?', f_cta_p='Planınız hazır ve koordinatörünüz mesajınızı bekliyor.',
+  f_btn='Planı kabul ediyorum — WhatsApp’tan yazın →', f_btn2='Arayın', f_wa='WhatsApp', f_mail='E-posta',
+  passport_alt='İmplant Pasaportu',
+)
+
 EXTRA_CSS = """
 .pay .pay-sum td{border-top:2px solid var(--cyan);border-bottom:none;color:var(--cyan);font-weight:800;}
 .pay-note{margin-top:12px;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:6px 16px;}
@@ -313,10 +395,12 @@ def build(lang, imgs):
     rows = ''.join(f'<tr><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td></tr>' for a, b, c, d in t['rows'])
     def _num(x):
         x = x.replace('€', '').replace('EUR', '').replace('\xa0', '').replace(' ', '')
+        if lang == 'tr': x = x.replace('.', '')
         return float(x.replace(',', '') if lang == 'en' else x.replace(',', '.'))
     def _fmt(v):
         if lang == 'en': return '€' + f'{v:,.2f}'
         s_ = f'{v:,.2f}'.replace(',', ' ').replace('.', ',')
+        if lang == 'tr': s_ = s_.replace(' ', '.')
         return '€' + s_
     SUMNOTE = ''
     if not P.get('opcje') and len(t['rows']) > 1:
@@ -539,6 +623,12 @@ if LANG == 'en':
     t['meta'] = [('Clinic', 'Esnan Skyland'), ('Prepared for', CASE), ('Coordinator', P.get('koordynator', 'Paulina Ayla')),
                  ('Date', P['data']), ('Offer valid until', P['wazna_do'])]
     if P.get('szczegolowa'): t['plan_h2'] = 'Detailed <span class="accent">treatment plan</span>'
+if LANG == 'tr':
+    t['wa_accept'] = f'Merhaba, tedavi planımı ({CASE}) kabul ediyorum ve tarih ayırtmak istiyorum.'
+    t['wa_q'] = f'Merhaba, tedavi planımla ({CASE}) ilgili bir sorum var.'
+    t['meta'] = [('Klinik', 'Esnan Skyland'), ('Hazırlanan', CASE), ('Koordinatör', P.get('koordynator', 'Paulina Ayla')),
+                 ('Tarih', P['data']), ('Teklif geçerlilik', P['wazna_do'])]
+    if P.get('szczegolowa'): t['plan_h2'] = 'Ayrıntılı <span class="accent">tedavi planı</span>'
 t['plan_intro'] = P['opis']
 G = P.get('gwarancja') or {}
 for k_json, k_t in (('lead', 'war_lead'), ('naglowek', 'pkg_h'), ('podtytul', 'pkg_s'), ('punkty', 'pkg'), ('uwaga', 'pkg_note'), ('opis_obrazu', 'passport_alt')):
@@ -555,6 +645,14 @@ if P.get('koordynator_jezyk') and LANG == 'pl':
     t['includes'] = t['includes'].replace('polskojęzycznego', kj)
     t['info'] = [s.replace('polskojęzycznego', kj) for s in t['info']]
     t['dep_note'] = 'Zaliczka obejmuje zakwaterowanie i stanowi część kosztu danej wizyty.'
+elif P.get('koordynator_jezyk') and LANG == 'en':   # e.g. "Turkish- or English-speaking"
+    t['includes'] = t['includes'].replace('a dedicated coordinator', 'the support of a ' + P['koordynator_jezyk'] + ' coordinator')
+    t['dep_note'] = 'The deposit covers accommodation and is part of the cost of the given visit.'
+elif P.get('koordynator_jezyk') and LANG == 'tr':   # e.g. "Türkçe veya İngilizce konuşan"
+    kj = P['koordynator_jezyk']
+    t['includes'] = t['includes'].replace('özel bir koordinatörün', kj + ' bir koordinatörün')
+    t['info'] = [x.replace('özel bir koordinatörün', kj + ' bir koordinatörün') for x in t['info']]
+    t['dep_note'] = 'Ön ödeme konaklamayı kapsar ve ilgili ziyaretin ücretinin bir parçasıdır.'
 if P.get('dodatkowe_informacje'):
     t['info'] = t['info'] + P['dodatkowe_informacje']
 imgs = {0: uri('00.png')}
