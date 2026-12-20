@@ -40,6 +40,9 @@ Gwarancja na korony: pisz tylko „Korony cyrkonowe Amann Girrbach: 10 lat gwara
 
 Kości: nigdy nie pisz „przeszczep kości”. Pisz „rekonstrukcja kości”, np. „Podniesienie zatoki z rekonstrukcją kości” (Sinus Lifting & Bone Grafting) i „Rekonstrukcja kości (augmentacja)” (Augmentation (Bone Grafting)).
 
+## Notatki kliniki
+- Każdą notatkę z oferty kliniki (np. „** If the patient know implant brand, we can use them and add abutment price”) zawsze przenoś do oferty, przetłumaczoną, w „Ważnych informacjach”. Nie decyduj sam, że jakaś notatka nie dotyczy pacjenta – jeśli masz wątpliwość, zapytaj Paulinę.
+
 ## Numery zębów
 W ofercie zawsze wypisuj numery zębów (FDI): w opisie planu (wstęp) i przy każdej pozycji zakresu leczenia (implanty, korony, mosty, prace tymczasowe). Numery ustalaj ze schematu i RTG kliniki.
 
