@@ -53,6 +53,7 @@ W ofercie zawsze wypisuj numery zębów (FDI): w opisie planu (wstęp) i przy ka
 
 ## Długość pobytu
 - Pierwsza wizyta z implantacją: domyślnie zawsze „5 dni / 4 noce” (hotel 4 noce), nawet gdy klinika poda 4 dni / 3 noce – pacjenci chcą odpocząć.
+- Dotyczy to KAŻDEJ wizyty (także samych koron): gdy klinika poda 4 dni / 3 noce, w ofercie zawsze 5 dni / 4 noce (hotel 4 noce), chyba że Paulina powie inaczej.
 - Jeśli klinika planuje krótszą wizytę (np. 3 dni / 2 noce), zapytaj Paulinę, zanim ją skrócisz lub wydłużysz.
 
 ## Oznaczenia kliniki na schemacie
