@@ -40,6 +40,8 @@ Gwarancja na korony: pisz tylko „Korony cyrkonowe Amann Girrbach: 10 lat gwara
 
 Kości: nigdy nie pisz „przeszczep kości”. Pisz „rekonstrukcja kości”, np. „Podniesienie zatoki z rekonstrukcją kości” (Sinus Lifting & Bone Grafting) i „Rekonstrukcja kości (augmentacja)” (Augmentation (Bone Grafting)).
 
+Możliwy sinus lift („Sinus lifting (possibility)”, „S?” na RTG): nie wliczaj do kwot. W „Ważnych informacjach” napisz, że możliwe jest podniesienie zatoki z rekonstrukcją kości, koszt dodatkowy 718 EUR za stronę, doliczany tylko po potwierdzeniu przez lekarza po badaniu i diagnostyce na miejscu.
+
 ## Notatki kliniki
 - Każdą notatkę z oferty kliniki (np. „** If the patient know implant brand, we can use them and add abutment price”) zawsze przenoś do oferty, przetłumaczoną, w „Ważnych informacjach”. Nie decyduj sam, że jakaś notatka nie dotyczy pacjenta – jeśli masz wątpliwość, zapytaj Paulinę.
 
